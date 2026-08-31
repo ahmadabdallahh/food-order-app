@@ -1,63 +1,93 @@
+import { useMeals } from "../context/MealsConext";
+
 type CartProps = {
-    onClose?: () => void;
+    onClose: () => void;
 };
 
 export default function Cart({ onClose }: CartProps) {
+    const { cart } = useMeals()
+
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
     return (
-        <div className="fixed inset-0 z-50 flex justify-center items-center p-4">
-            <div className="absolute inset-0 bg-stone-950/30" />
-            <div className="relative bg-[#1c1917]/95 border border-stone-800/80 w-full max-w-lg rounded-2xl p-6 shadow-2xl text-stone-100">
-
-                <button
-                    type="button"
-                    className="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-400 hover:text-amber-500 flex items-center justify-center transition-colors"
-                    onClick={onClose}
-                >
-                    ✕
-                </button>
-
-                {/* Modal Title */}
-                <h2 className="text-2xl font-bold mb-6 text-stone-100 border-b border-stone-800 pb-3">
-                    Your Cart
-                </h2>
+        <div
+            onClick={onClose}
+            className="fixed inset-0 bg-stone-950/50 z-50 flex justify-center items-center p-4"
+        >
+            {/* Modal Container */}
+            <div
+                onClick={(e) => e.stopPropagation()}
+                className="bg-[#1c1917] border border-stone-800/60 w-full max-w-lg rounded-2xl p-6 shadow-2xl text-stone-100 relative"
+            >
+                <div className="flex justify-between items-center mb-6">
+                    <h2 className="text-2xl font-bold text-stone-100">
+                        Your Cart : {cart.length ?? 0}
+                    </h2>
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="w-8 h-8 rounded-full bg-stone-800/80 hover:bg-stone-700 text-stone-400 hover:text-stone-200 flex items-center justify-center transition-colors text-sm"
+                    >
+                        ✕
+                    </button>
+                </div>
 
                 {/* Cart Items List */}
                 <ul className="space-y-4 max-h-60 overflow-y-auto pr-2 mb-6">
-                    <li className="flex justify-between items-center text-sm">
-                        <span className="font-medium text-stone-200">
-                            Steak Frites - 1 x $17.99
-                        </span>
-                        <div className="flex items-center gap-2">
-                            <button
-                                type="button"
-                                className="w-6 h-6 rounded-full bg-stone-800 hover:bg-stone-700 text-amber-500 font-bold flex items-center justify-center transition-colors"
-                            >
-                                -
-                            </button>
-                            <span className="w-4 text-center font-semibold">1</span>
-                            <button
-                                type="button"
-                                className="w-6 h-6 rounded-full bg-stone-800 hover:bg-stone-700 text-amber-500 font-bold flex items-center justify-center transition-colors"
-                            >
-                                +
-                            </button>
-                        </div>
-                    </li>
+                    {cart.length === 0 ? (
+                        <li className="text-stone-400 text-sm text-center">
+                            Your cart is empty.
+                        </li>
+                    ) : (
+                        cart.map((item) => (
+                            <li key={item.id} className="flex justify-between items-center text-sm">
+                                <div>
+                                    <span className="font-medium text-stone-200 block">
+                                        {item.name}
+                                    </span>
+                                    <span className="text-stone-400 text-xs">
+                                        ${item.price} each
+                                    </span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        className="w-6 h-6 rounded-full bg-stone-800 hover:bg-stone-700 text-amber-500 font-bold flex items-center justify-center transition-colors"
+                                    >
+                                        -
+                                    </button>
+                                    <span className="w-6 text-center font-semibold">
+                                        {item.quantity}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        className="w-6 h-6 rounded-full bg-stone-800 hover:bg-stone-700 text-amber-500 font-bold flex items-center justify-center transition-colors"
+                                    >
+                                        +
+                                    </button>
+                                </div>
+                            </li>
+                        ))
+                    )}
                 </ul>
 
-                {/* Total Price Section */}
-                <div className="flex justify-end text-lg font-bold border-t border-stone-800 pt-4 mb-6">
+                {/* Divider Line */}
+                <hr className="border-stone-800/80 my-4" />
+
+                {/* Total Section */}
+                <div className="flex justify-end text-lg font-bold mb-6">
                     <span className="text-stone-300 mr-2">Total:</span>
-                    <span className="text-amber-500">$39.97</span>
+                    <span className="text-amber-500">
+                        ${total.toFixed(2)}
+                    </span>
                 </div>
 
-                {/* Modal Action Buttons */}
+                {/* Footer Action Buttons */}
                 <div className="flex justify-end gap-3 text-sm font-semibold">
                     <button
                         type="button"
-                        className="border-2 rounded-2xl px-4 py-2 text-stone-400 hover:text-amber-500 hover:border-amber-500 transition-colors"
                         onClick={onClose}
+                        className="px-5 py-2 rounded-lg border border-stone-600/80 text-stone-300 hover:bg-stone-800/50 transition-colors"
                     >
                         Close
                     </button>

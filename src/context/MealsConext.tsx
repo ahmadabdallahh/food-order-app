@@ -1,11 +1,12 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { MealTypes, MealsContextType } from "../utils/types";
+import type { CartItemType, MealTypes, MealsContextType } from "../utils/types";
 
 const MealsContext = createContext<MealsContextType | null>(null)
 
 export function MealsProvider({ children }: { children: ReactNode }) {
     const [data, setData] = useState<MealTypes[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [cart, setCart] = useState<CartItemType[]>([]);
 
     useEffect(() => {
         const fetchAllData = async () => {
@@ -28,8 +29,25 @@ export function MealsProvider({ children }: { children: ReactNode }) {
         fetchAllData();
     }, []);
 
+    const addToCart = (meal: MealTypes) => {
+        setCart((prevCart) => {
+            const existingItem = prevCart.find((item) => item.id === meal.id);
+
+            if (existingItem) {
+                return prevCart.map((item) =>
+                    item.id === meal.id
+                        ? { ...item, quantity: item.quantity + 1 }
+                        : item
+                );
+            }
+
+            return [...prevCart, { ...meal, quantity: 1 }];
+        });
+    };
+
+
     return (
-        <MealsContext.Provider value={{data, isLoading}}>
+        <MealsContext.Provider value={{ data, isLoading, cart, addToCart }}>
             {children}
         </MealsContext.Provider>
     )

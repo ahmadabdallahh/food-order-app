@@ -11,6 +11,12 @@ type MealTypes = {
 type MealsContextType = {
     data: MealTypes[];
     isLoading: boolean;
+    cart: CartItemType[];
+    addToCart: (meal: MealTypes) => void;
 };
 
-export type { MealTypes, MealsContextType }
+type CartItemType = MealTypes & {
+    quantity: number;
+};
+
+export type { MealTypes, MealsContextType, CartItemType }

@@ -4,8 +4,10 @@ import Cart from "./Cart";
 import { ShoppingCart } from "lucide-react";
 
 export default function Cards() {
-    const { data, isLoading } = useMeals();
+    const { data, isLoading, addToCart, cart } = useMeals();
     const [isShowCart, setIsShowCart] = useState<boolean>(false);
+
+    const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
 
     if (isLoading) {
         return (
@@ -17,8 +19,18 @@ export default function Cards() {
 
     return (
         <section className="bg-[#12100e] min-h-screen p-6 sm:p-10">
-            <div className="flex justify-end">
-                <ShoppingCart width={30} height={30} className="text-amber-500 mb-5 cursor-pointer" onClick={() => setIsShowCart(true)} />
+            <div className="flex justify-end mb-5">
+                <div className="relative inline-block cursor-pointer" onClick={() => setIsShowCart(true)}>
+
+                    <ShoppingCart width={30} height={30} className="text-amber-500 hover:scale-105 transition-transform" />
+
+                    {totalItems > 0 && (
+                        <span className="absolute -top-1.5 -right-1.5 bg-amber-500 text-stone-950 font-extrabold text-[10px] w-5 h-5 rounded-full flex items-center justify-center shadow-lg border border-stone-900 pointer-events-none">
+                            {totalItems}
+                        </span>
+                    )}
+
+                </div>
             </div>
 
             <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -54,7 +66,7 @@ export default function Cards() {
                         <button
                             type="button"
                             className="w-full mx-auto bg-[#eab308] hover:bg-[#d97706] text-stone-950 font-semibold text-xs py-2 px-5 rounded-lg transition-colors duration-200 shadow-md active:scale-95"
-                            onClick={() => setIsShowCart(prev => !prev)}
+                            onClick={() => addToCart(meal)}
                         >
                             Add to Cart
                         </button>
