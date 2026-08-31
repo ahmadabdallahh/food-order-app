@@ -2,10 +2,12 @@ import { useState } from "react";
 import { useMeals } from "../context/MealsConext";
 import Cart from "./Cart";
 import { ShoppingCart } from "lucide-react";
+import Checkout from "./CheckOut";
 
 export default function Cards() {
     const { data, isLoading, addToCart, cart } = useMeals();
     const [isShowCart, setIsShowCart] = useState<boolean>(false);
+    const [isShowCheckout, setIsShowCheckout] = useState<boolean>(false);
 
     const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
 
@@ -74,7 +76,9 @@ export default function Cards() {
                 ))}
             </div>
 
-            {isShowCart && <Cart onClose={() => setIsShowCart(false)} />}
+            {isShowCart && <Cart onClose={() => setIsShowCart(false)} onGoToCheckout={() => setIsShowCheckout(true)} />}
+
+            {isShowCheckout && <Checkout onClose={() => setIsShowCheckout(false)} />}
         </section>
     );
 }
