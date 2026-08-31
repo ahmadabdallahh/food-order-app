@@ -13,6 +13,8 @@ type MealsContextType = {
     isLoading: boolean;
     cart: CartItemType[];
     addToCart: (meal: MealTypes) => void;
+    handleIncreaseQuantity: (id: number | string | undefined) => void;
+    handleDecreaseQuantity: (id: number | string | undefined) => void;
 };
 
 type CartItemType = MealTypes & {

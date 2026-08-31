@@ -5,7 +5,7 @@ type CartProps = {
 };
 
 export default function Cart({ onClose }: CartProps) {
-    const { cart } = useMeals()
+    const { cart, handleIncreaseQuantity, handleDecreaseQuantity } = useMeals()
 
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
@@ -49,19 +49,24 @@ export default function Cart({ onClose }: CartProps) {
                                         ${item.price} each
                                     </span>
                                 </div>
+
                                 <div className="flex items-center gap-2">
                                     <button
                                         type="button"
                                         className="w-6 h-6 rounded-full bg-stone-800 hover:bg-stone-700 text-amber-500 font-bold flex items-center justify-center transition-colors"
+                                        onClick={() => handleDecreaseQuantity(item.id)}
                                     >
                                         -
                                     </button>
+
                                     <span className="w-6 text-center font-semibold">
                                         {item.quantity}
                                     </span>
+
                                     <button
                                         type="button"
                                         className="w-6 h-6 rounded-full bg-stone-800 hover:bg-stone-700 text-amber-500 font-bold flex items-center justify-center transition-colors"
+                                        onClick={() => handleIncreaseQuantity(item.id)}
                                     >
                                         +
                                     </button>

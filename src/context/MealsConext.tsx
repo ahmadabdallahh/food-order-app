@@ -45,9 +45,28 @@ export function MealsProvider({ children }: { children: ReactNode }) {
         });
     };
 
+    const handleIncreaseQuantity = (id: number | string | undefined) => {
+        setCart(prev =>
+            prev.map(item =>
+                item.id === id ? { ...item, quantity: item.quantity + 1 } : item
+            )
+        );
+    }
+
+    const handleDecreaseQuantity = (id: number | string | undefined) => {
+        setCart(prevCart => (
+            prevCart.map(item => (
+                item.id === id ? { ...item, quantity: item.quantity - 1 } : item
+            )).filter(item => (item.quantity > 0))
+        ))
+    };
+
+    const contextData = {
+        data, isLoading, cart, addToCart, handleIncreaseQuantity, handleDecreaseQuantity
+    }
 
     return (
-        <MealsContext.Provider value={{ data, isLoading, cart, addToCart }}>
+        <MealsContext.Provider value={contextData}>
             {children}
         </MealsContext.Provider>
     )
