@@ -21,4 +21,25 @@ type CartItemType = MealTypes & {
     quantity: number;
 };
 
-export type { MealTypes, MealsContextType, CartItemType }
+type OrderItemType = {
+    id?: number | string;
+    name: string;
+    price: number | string;
+    quantity: number;
+};
+
+type CustomerType = {
+    email: string;
+    name: string;
+    street: string;
+    'postal-code': string;
+    city: string;
+};
+
+type OrderTypes = {
+    id?: string | number;
+    items: OrderItemType[];
+    customer: CustomerType;
+};
+
+export type { MealTypes, MealsContextType, CartItemType, OrderItemType, CustomerType, OrderTypes }
