@@ -30,7 +30,7 @@ type OrderItemType = {
 
 type CustomerType = {
     email: string;
-    name: string;
+name: string;
     street: string;
     'postal-code': string;
     city: string;
