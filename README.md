@@ -56,6 +56,7 @@ graph TD
     style Checkout fill:#1c1917,stroke:#eab308,color:#fafaf9
     style Hook fill:#1c1917,stroke:#7c3aed,color:#fafaf9
 ```
+
 ### State Management Architecture
 
 ```mermaid
@@ -142,19 +143,19 @@ graph TD
 
 ## Features
 
-| Feature | Description |
-|---|---|
-| Meal Browsing | Responsive grid of 20 meals with images, names, prices, and descriptions |
-| Loading State | Animated loading indicator while fetching meals from the API |
-| Add to Cart | One-click add with automatic quantity increment for duplicates |
-| Live Cart Badge | Real-time item count displayed on the shopping cart icon |
-| Cart Management | Modal with quantity steppers (+/-), unit prices, and calculated total |
-| Auto-Remove | Items automatically removed from cart when quantity reaches zero |
-| Checkout Form | Customer info form: Name, Email, Street, Postal Code, City |
-| Order Submission | POST request to backend with full validation and error handling |
-| Status Feedback | Loading spinner, error messages, and success confirmation |
-| Responsive Design | 1-column mobile, 2-column tablet, 3-column desktop grid |
-| Dark Theme | Warm dark palette with amber accents and smooth transitions |
+| Feature           | Description                                                              |
+| ----------------- | ------------------------------------------------------------------------ |
+| Meal Browsing     | Responsive grid of 20 meals with images, names, prices, and descriptions |
+| Loading State     | Animated loading indicator while fetching meals from the API             |
+| Add to Cart       | One-click add with automatic quantity increment for duplicates           |
+| Live Cart Badge   | Real-time item count displayed on the shopping cart icon                 |
+| Cart Management   | Modal with quantity steppers (+/-), unit prices, and calculated total    |
+| Auto-Remove       | Items automatically removed from cart when quantity reaches zero         |
+| Checkout Form     | Customer info form: Name, Email, Street, Postal Code, City               |
+| Order Submission  | POST request to backend with full validation and error handling          |
+| Status Feedback   | Loading spinner, error messages, and success confirmation                |
+| Responsive Design | 1-column mobile, 2-column tablet, 3-column desktop grid                  |
+| Dark Theme        | Warm dark palette with amber accents and smooth transitions              |
 
 <br/>
 
@@ -205,21 +206,21 @@ graph TD
 
 ### Frontend
 
-| Tool | Purpose |
-|---|---|
-| **React 19** | UI library with hooks and context |
-| **TypeScript** | Type safety across all components |
+| Tool                | Purpose                                |
+| ------------------- | -------------------------------------- |
+| **React 19**        | UI library with hooks and context      |
+| **TypeScript**      | Type safety across all components      |
 | **Tailwind CSS v4** | Utility-first styling with Vite plugin |
-| **Vite 8** | Dev server and production bundler |
-| **lucide-react** | ShoppingCart icon component |
+| **Vite 8**          | Dev server and production bundler      |
+| **lucide-react**    | ShoppingCart icon component            |
 
 ### Backend
 
-| Tool | Purpose |
-|---|---|
-| **Express 5** | HTTP server and routing |
-| **body-parser** | JSON request body parsing |
-| **JSON files** | File-based data persistence |
+| Tool            | Purpose                     |
+| --------------- | --------------------------- |
+| **Express 5**   | HTTP server and routing     |
+| **body-parser** | JSON request body parsing   |
+| **JSON files**  | File-based data persistence |
 
 <br/>
 
@@ -261,22 +262,22 @@ npm run dev
 
 ### Available Scripts
 
-| Script | Description |
-|---|---|
-| `npm run dev` | Start Vite dev server with hot reload |
-| `npm run build` | Type-check with TypeScript, then build for production |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run ESLint on the codebase |
+| Script            | Description                                           |
+| ----------------- | ----------------------------------------------------- |
+| `npm run dev`     | Start Vite dev server with hot reload                 |
+| `npm run build`   | Type-check with TypeScript, then build for production |
+| `npm run preview` | Preview the production build locally                  |
+| `npm run lint`    | Run ESLint on the codebase                            |
 
 <br/>
 
 ## API Endpoints
 
-| Method | Route | Description |
-|---|---|---|
-| `GET` | `/meals` | Returns all available meals |
+| Method | Route     | Description                                     |
+| ------ | --------- | ----------------------------------------------- |
+| `GET`  | `/meals`  | Returns all available meals                     |
 | `POST` | `/orders` | Submit a new order (validates customer + items) |
-| `GET` | `/orders` | Returns all stored orders |
+| `GET`  | `/orders` | Returns all stored orders                       |
 
 ### POST /orders — Request Body
 
@@ -311,11 +312,3 @@ npm run dev
 ## Author
 
 **Ahmad Abdalalh** — [GitHub](https://github.com/ahmadabdallahh) · [LinkedIn](https://linkedin.com/in/ahmadabdallahh) · [Portfolio](https://ahmadabdallahh.vercel.app)
-
-<br/>
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:00d4ff,100:7c3aed&height=120&section=footer" width="100%"/>
-
-</div>

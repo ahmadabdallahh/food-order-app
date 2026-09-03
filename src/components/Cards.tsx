@@ -44,7 +44,7 @@ export default function Cards() {
                         {meal.image && (
                             <div className="w-full h-48 overflow-hidden rounded-xl mb-4">
                                 <img
-                                    src={meal.image.startsWith('http') ? meal.image : `http://localhost:3000/${meal.image.replace(/^\//, '')}`}
+                                    src={meal.image.startsWith('http') ? meal.image : `${import.meta.env.VITE_API_URL}/${meal.image.replace(/^\//, '')}`}
                                     alt={meal.name}
                                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                                 />

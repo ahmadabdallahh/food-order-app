@@ -11,7 +11,7 @@ export function MealsProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         const fetchAllData = async () => {
             try {
-                const response = await fetch("http://localhost:3000/meals");
+                const response = await fetch(`${import.meta.env.VITE_API_URL}/meals`);
 
                 if (!response.ok) {
                     throw new Error("Failed to fetch data");
